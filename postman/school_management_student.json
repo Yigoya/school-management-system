@@ -1,0 +1,810 @@
+{
+	"info": {
+		"_postman_id": "8f5d6b1e-4c3c-4d2d-8f9a-6a1b2e3d4c5e",
+		"name": "School Management System - Students",
+		"description": "Collection for testing the student registration and management endpoints of the School Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Students",
+			"item": [
+				{
+					"name": "Register Student (Admin only)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "MR",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "John",
+									"type": "text"
+								},
+								{
+									"key": "fatherName",
+									"value": "Robert",
+									"type": "text"
+								},
+								{
+									"key": "grandfatherName",
+									"value": "William",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "MALE",
+									"type": "text"
+								},
+								{
+									"key": "motherName",
+									"value": "Mary",
+									"type": "text"
+								},
+								{
+									"key": "dob",
+									"value": "2000-01-01",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+251911223344",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "john.student@example.com",
+									"type": "text"
+								},
+								{
+									"key": "religion",
+									"value": "Orthodox",
+									"type": "text"
+								},
+								{
+									"key": "nationality",
+									"value": "Ethiopian",
+									"type": "text"
+								},
+								{
+									"key": "region",
+									"value": "Addis Ababa",
+									"type": "text"
+								},
+								{
+									"key": "zone",
+									"value": "Zone 1",
+									"type": "text"
+								},
+								{
+									"key": "district",
+									"value": "District 2",
+									"type": "text"
+								},
+								{
+									"key": "place",
+									"value": "Bole",
+									"type": "text"
+								},
+								{
+									"key": "registrationDate",
+									"value": "2023-01-01",
+									"type": "text"
+								},
+								{
+									"key": "eduStartDate",
+									"value": "2023-01-15",
+									"type": "text"
+								},
+								{
+									"key": "eduEndDate",
+									"value": "2026-12-30",
+									"type": "text"
+								},
+								{
+									"key": "eduDuration",
+									"value": "3 years",
+									"type": "text"
+								},
+								{
+									"key": "institution",
+									"value": "Central Prison College",
+									"type": "text"
+								},
+								{
+									"key": "academicYear",
+									"value": "2023",
+									"type": "text"
+								},
+								{
+									"key": "eduType",
+									"value": "COLLEGE",
+									"type": "text"
+								},
+								{
+									"key": "prevEdu",
+									"value": "High School",
+									"type": "text"
+								},
+								{
+									"key": "prevInstitution",
+									"value": "City High School",
+									"type": "text"
+								},
+								{
+									"key": "department",
+									"value": "Computer Science",
+									"type": "text"
+								},
+								{
+									"key": "photo",
+									"type": "file",
+									"src": [],
+									"disabled": true
+								},
+								{
+									"key": "batchNumber",
+									"value": "BATCH-2023-01",
+									"type": "text"
+								},
+								{
+									"key": "inmateStatus",
+									"value": "true",
+									"type": "text"
+								},
+								{
+									"key": "sentenceDuration",
+									"value": "5 years",
+									"type": "text"
+								},
+								{
+									"key": "crimeType",
+									"value": "Fraud",
+									"type": "text"
+								},
+								{
+									"key": "currentStatus",
+									"value": "ACTIVE",
+									"type": "text"
+								},
+								{
+									"key": "residingZone",
+									"value": "Block C",
+									"type": "text"
+								},
+								{
+									"key": "imprisonmentStartDate",
+									"value": "2022-01-01",
+									"type": "text"
+								},
+								{
+									"key": "imprisonmentEndDateParole",
+									"value": "2025-01-01",
+									"type": "text"
+								},
+								{
+									"key": "imprisonmentEndDateNoParole",
+									"value": "2027-01-01",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "ENGLISH",
+									"type": "text"
+								},
+								{
+									"key": "specialSupport",
+									"value": "None",
+									"type": "text"
+								},
+								{
+									"key": "emergencyContact",
+									"value": "{\"name\":\"Jane Doe\",\"relationship\":\"Sister\",\"phone\":\"+251922334455\"}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						},
+						"description": "Register a new student (Admin role required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Student - Primary School",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "MR",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "Ahmed",
+									"type": "text"
+								},
+								{
+									"key": "fatherName",
+									"value": "Mohammed",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "MALE",
+									"type": "text"
+								},
+								{
+									"key": "dob",
+									"value": "2010-05-15",
+									"type": "text"
+								},
+								{
+									"key": "eduType",
+									"value": "PRIMARY",
+									"type": "text"
+								},
+								{
+									"key": "academicYear",
+									"value": "2023",
+									"type": "text"
+								},
+								{
+									"key": "inmateStatus",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "currentStatus",
+									"value": "ACTIVE",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "AMHARIC",
+									"type": "text"
+								},
+								{
+									"key": "emergencyContact",
+									"value": "{\"name\":\"Fatima\",\"relationship\":\"Mother\",\"phone\":\"+251922334456\"}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						},
+						"description": "Register a new primary school student"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Student - Missing Required Fields",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Invalid Student",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "MALE",
+									"type": "text"
+								},
+								{
+									"key": "eduType",
+									"value": "SECONDARY",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						},
+						"description": "Attempt to register a student with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Student - Invalid Date Format",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Invalid Student",
+									"type": "text"
+								},
+								{
+									"key": "fatherName",
+									"value": "Invalid Father",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "MALE",
+									"type": "text"
+								},
+								{
+									"key": "dob",
+									"value": "invalid-date",
+									"type": "text"
+								},
+								{
+									"key": "eduType",
+									"value": "SECONDARY",
+									"type": "text"
+								},
+								{
+									"key": "inmateStatus",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "currentStatus",
+									"value": "ACTIVE",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "ENGLISH",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						},
+						"description": "Attempt to register a student with invalid date format"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/students/{{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"{{student_id}}"
+							]
+						},
+						"description": "Get student details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-Existent Student",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/students/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to get a non-existent student"
+					},
+					"response": []
+				},
+				{
+					"name": "List Students (No Filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							]
+						},
+						"description": "List all students without filters"
+					},
+					"response": []
+				},
+				{
+					"name": "List Students (With Filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/students?eduType=COLLEGE&currentStatus=ACTIVE&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							],
+							"query": [
+								{
+									"key": "eduType",
+									"value": "COLLEGE"
+								},
+								{
+									"key": "currentStatus",
+									"value": "ACTIVE"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "List students with filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Student",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "+251988776655",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "updated.email@example.com",
+									"type": "text"
+								},
+								{
+									"key": "specialSupport",
+									"value": "Needs reading assistance",
+									"type": "text"
+								},
+								{
+									"key": "emergencyContact",
+									"value": "{\"name\":\"Updated Contact\",\"relationship\":\"Brother\",\"phone\":\"+251911223344\"}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students/{{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"{{student_id}}"
+							]
+						},
+						"description": "Update student information"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Non-Existent Student",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "+251988776655",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to update a non-existent student"
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Student Photo",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "photo",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/students/{{student_id}}/photo",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"{{student_id}}",
+								"photo"
+							]
+						},
+						"description": "Upload student photo"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Student",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/students/{{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"{{student_id}}"
+							]
+						},
+						"description": "Soft delete a student"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Non-Existent Student",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/students/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to delete a non-existent student"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for student registration and management"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Store student ID from successful registration",
+					"if (pm.response.code === 201 && pm.response.json().status === 'success') {",
+					"    const data = pm.response.json().data;",
+					"    if (data && data.studentId) {",
+					"        pm.environment.set('student_id', data.studentId);",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "student_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+} 

@@ -1,0 +1,438 @@
+{
+	"info": {
+		"_postman_id": "82c23e34-d6cf-45ca-a3b8-5d2c7f21c6fa",
+		"name": "School Management - Admin Management",
+		"description": "Endpoints for admin management and system settings in the School Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Admin Management",
+			"item": [
+				{
+					"name": "Create Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"{{userId}}\",\n    \"isSuperAdmin\": true,\n    \"permissions\": {\n        \"modules\": [\"users\", \"courses\", \"reports\", \"settings\"],\n        \"actions\": [\"create\", \"read\", \"update\", \"delete\"]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins"
+							]
+						},
+						"description": "Create a new admin with specified permissions"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Admin - Invalid User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"00000000-0000-0000-0000-000000000000\",\n    \"isSuperAdmin\": false,\n    \"permissions\": {\n        \"modules\": [\"courses\", \"reports\"],\n        \"actions\": [\"read\"]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins"
+							]
+						},
+						"description": "Attempt to create an admin with an invalid user ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Admins",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get a list of all admins with pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Admin by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins/{{adminId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins",
+								"{{adminId}}"
+							]
+						},
+						"description": "Get details of a specific admin by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Admin",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"permissions\": {\n        \"modules\": [\"users\", \"courses\", \"grades\", \"reports\"],\n        \"actions\": [\"read\", \"update\"]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins/{{adminId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins",
+								"{{adminId}}"
+							]
+						},
+						"description": "Update an admin's permissions"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Admin",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins/{{adminId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins",
+								"{{adminId}}"
+							]
+						},
+						"description": "Delete an admin"
+					},
+					"response": []
+				},
+				{
+					"name": "Unauthorized Request (Non-Super Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{nonSuperAdminToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"{{userId}}\",\n    \"isSuperAdmin\": true,\n    \"permissions\": {\n        \"modules\": [\"users\"],\n        \"actions\": [\"read\"]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/admins",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"admins"
+							]
+						},
+						"description": "Attempt to create an admin with a non-super admin token"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing admin accounts and permissions"
+		},
+		{
+			"name": "System Settings",
+			"item": [
+				{
+					"name": "Update Settings",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"key\": \"grading_scale\",\n    \"value\": {\n        \"scale\": {\n            \"A+\": { \"min\": 97, \"max\": 100 },\n            \"A\": { \"min\": 93, \"max\": 96 },\n            \"A-\": { \"min\": 90, \"max\": 92 },\n            \"B+\": { \"min\": 87, \"max\": 89 },\n            \"B\": { \"min\": 83, \"max\": 86 },\n            \"B-\": { \"min\": 80, \"max\": 82 },\n            \"C+\": { \"min\": 77, \"max\": 79 },\n            \"C\": { \"min\": 73, \"max\": 76 },\n            \"C-\": { \"min\": 70, \"max\": 72 },\n            \"D+\": { \"min\": 67, \"max\": 69 },\n            \"D\": { \"min\": 63, \"max\": 66 },\n            \"D-\": { \"min\": 60, \"max\": 62 },\n            \"F\": { \"min\": 0, \"max\": 59 }\n        },\n        \"gpa\": {\n            \"A+\": 4.0,\n            \"A\": 4.0,\n            \"A-\": 3.7,\n            \"B+\": 3.3,\n            \"B\": 3.0,\n            \"B-\": 2.7,\n            \"C+\": 2.3,\n            \"C\": 2.0,\n            \"C-\": 1.7,\n            \"D+\": 1.3,\n            \"D\": 1.0,\n            \"D-\": 0.7,\n            \"F\": 0.0\n        }\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/settings",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"settings"
+							]
+						},
+						"description": "Update the grading scale system settings"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Academic Calendar",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"key\": \"academic_calendar\",\n    \"value\": {\n        \"academicYear\": {\n            \"current\": 2023,\n            \"startDate\": \"2023-09-01\",\n            \"endDate\": \"2024-06-30\",\n            \"semesters\": [\n                {\n                    \"name\": \"Fall\",\n                    \"startDate\": \"2023-09-01\",\n                    \"endDate\": \"2023-12-20\"\n                },\n                {\n                    \"name\": \"Spring\",\n                    \"startDate\": \"2024-01-10\",\n                    \"endDate\": \"2024-06-30\"\n                }\n            ]\n        }\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/settings",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"settings"
+							]
+						},
+						"description": "Update the academic calendar settings"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Settings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/settings",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"settings"
+							]
+						},
+						"description": "Get all system settings"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Settings by Key",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/settings/grading_scale",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"settings",
+								"grading_scale"
+							]
+						},
+						"description": "Get specific settings by key"
+					},
+					"response": []
+				},
+				{
+					"name": "Initialize Default Settings",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/settings/initialize",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"settings",
+								"initialize"
+							]
+						},
+						"description": "Initialize default system settings"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing system settings"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "your_super_admin_token_here",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "user_id_to_promote_to_admin",
+			"type": "string"
+		},
+		{
+			"key": "adminId",
+			"value": "admin_id_for_operations",
+			"type": "string"
+		},
+		{
+			"key": "nonSuperAdminToken",
+			"value": "your_regular_admin_token_here",
+			"type": "string"
+		}
+	]
+} 

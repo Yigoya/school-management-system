@@ -1,0 +1,491 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum Language {
+  AMHARIC
+  ENGLISH
+  AFAN_OROMO
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum CrimeType {
+  MINOR
+  MODERATE
+  SEVERE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+enum ExamType {
+  WRITTEN
+  PRACTICAL
+  ORAL
+}
+
+enum ReportType {
+  STUDENT_PROGRESS
+  ATTENDANCE
+  GRADES
+  INMATE
+}
+
+enum NotificationType {
+  EXAM
+  GRADE
+  ATTENDANCE
+  SYSTEM
+}
+
+model User {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  password          String
+  role              UserRole
+  isActive          Boolean  @default(true)
+  preferredLanguage Language @default(ENGLISH)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  profile       Profile?
+  student       Student?
+  teacher       Teacher?
+  admin         Admin?
+  refreshTokens RefreshToken[]
+  notifications Notification[]
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String
+  phone     String?
+  gender    Gender
+  address   String?
+  photoUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model InmateInfo {
+  id              String    @id @default(uuid())
+  inmateId        String    @unique
+  sentenceStart   DateTime
+  sentenceEnd     DateTime?
+  crimeType       CrimeType
+  securityLevel   Int
+  medicalNotes    String?
+  emergencyContact String?
+  encryptedData   String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  studentId String  @unique
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model Student {
+  id              String   @id @default(uuid())
+  registrationId  String   @unique
+  enrollmentDate  DateTime @default(now())
+  graduationDate  DateTime?
+  currentSemester Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  userId          String     @unique
+  user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inmateInfo      InmateInfo?
+  enrollments     Enrollment[]
+  courseProgress  CourseProgress[]
+  attendances     Attendance[]
+  documents       Document[]
+  submissions     Submission[]
+  grades          Grade[]
+  examResults     ExamResult[]
+}
+
+model Teacher {
+  id              String   @id @default(uuid())
+  employeeId      String   @unique
+  specialization  String
+  qualification   String
+  joiningDate     DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  userId     String    @unique
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courses    Course[]
+  documents  Document[]
+  grades     Grade[]
+  pendingApprovals PendingApproval[]
+  attendances     Attendance[]
+  invigilatedExams Exam[]
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  userId       String   @unique
+  isSuperAdmin Boolean  @default(false)
+  permissions  Json     @default("{\"modules\":[],\"actions\":[]}")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admins")
+  @@index([userId])
+}
+
+model Department {
+  id        String   @id @default(uuid())
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  programs  Program[]
+}
+
+model Program {
+  id           String   @id @default(uuid())
+  name         String
+  code         String   @unique
+  description  String?
+  duration     Int      // in months
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  courses      Course[]
+  enrollments  Enrollment[]
+}
+
+model Course {
+  id          String    @id @default(uuid())
+  code        String    @unique
+  name        Json      // Multilingual name: { "AMHARIC": "...", "ENGLISH": "...", "AFAN_OROMO": "..." }
+  level       String    // "1" to "12" or "COLLEGE"
+  department  String
+  description String?
+  credits     Float
+  duration    String    // Duration in format like "3 months", "1 year", etc.
+  language    String    // "AMHARIC", "ENGLISH", "AFAN_OROMO"
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  programId   String
+  program     Program   @relation(fields: [programId], references: [id])
+  teacherId   String
+  teacher     Teacher   @relation(fields: [teacherId], references: [id])
+  enrollments Enrollment[]
+  assignments Assignment[]
+  schedules   Schedule[]
+  materials   CourseMaterial[]
+  progress    CourseProgress[]
+  grades      Grade[]
+  attendances Attendance[]
+  exams       Exam[]
+
+  @@index([code])
+  @@index([level])
+  @@index([language])
+}
+
+model Enrollment {
+  id         String   @id @default(uuid())
+  enrollDate DateTime @default(now())
+  grade      String?
+  status     String   @default("ACTIVE") // ACTIVE, COMPLETED, DROPPED
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  studentId  String
+  student    Student @relation(fields: [studentId], references: [id])
+  courseId   String
+  course     Course  @relation(fields: [courseId], references: [id])
+  programId  String
+  program    Program @relation(fields: [programId], references: [id])
+
+  @@unique([studentId, courseId])
+}
+
+model CourseProgress {
+  id              String   @id @default(uuid())
+  progress        Float    @default(0) // percentage 0-100
+  lastActivity    DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  studentId       String
+  student         Student  @relation(fields: [studentId], references: [id])
+  courseId        String
+  course          Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([studentId, courseId])
+}
+
+model Assignment {
+  id          String    @id @default(uuid())
+  title       String
+  description String
+  dueDate     DateTime
+  maxScore    Float
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id])
+  submissions Submission[]
+}
+
+model Submission {
+  id          String    @id @default(uuid())
+  fileUrl     String?
+  content     String?
+  submittedAt DateTime  @default(now())
+  score       Float?
+  feedback    String?
+  status      String    @default("PENDING") // PENDING, GRADED
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  assignmentId String
+  assignment   Assignment @relation(fields: [assignmentId], references: [id])
+  studentId    String
+  student      Student    @relation(fields: [studentId], references: [id])
+
+  @@unique([assignmentId, studentId])
+}
+
+model Schedule {
+  id        String   @id @default(uuid())
+  day       String   // MONDAY, TUESDAY, etc.
+  startTime String
+  endTime   String
+  room      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+}
+
+model Attendance {
+  id        String           @id @default(uuid())
+  date      DateTime
+  status    AttendanceStatus
+  remarks   String?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id])
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+  teacherId String
+  teacher   Teacher  @relation(fields: [teacherId], references: [id])
+
+  @@unique([studentId, courseId, date])
+  @@index([studentId])
+  @@index([courseId])
+  @@index([date])
+  @@index([teacherId])
+}
+
+model CourseMaterial {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  fileUrl     String
+  type        String   // PDF, VIDEO, DOCUMENT, etc.
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id])
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  fileUrl     String
+  type        String   // IDENTIFICATION, CERTIFICATE, etc.
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  studentId   String?
+  student     Student? @relation(fields: [studentId], references: [id])
+  teacherId   String?
+  teacher     Teacher? @relation(fields: [teacherId], references: [id])
+}
+
+model Notification {
+  id          String           @id @default(uuid())
+  title       String
+  message     Json             // Multilingual: { "AMHARIC": "...", "ENGLISH": "...", "AFAN_OROMO": "..." }
+  type        NotificationType
+  isRead      Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  userId      String
+  user        User             @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([isRead])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  isRevoked Boolean  @default(false)
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Grade {
+  id        String   @id @default(uuid())
+  marks     Float    // 0-100
+  grade     String   // A, B, C, etc.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  studentId String
+  student   Student @relation(fields: [studentId], references: [id])
+  courseId  String
+  course    Course  @relation(fields: [courseId], references: [id])
+  teacherId String
+  teacher   Teacher @relation(fields: [teacherId], references: [id])
+  
+  pendingApprovals PendingApproval[]
+
+  @@unique([studentId, courseId])
+  @@index([studentId])
+  @@index([courseId])
+  @@index([teacherId])
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model PendingApproval {
+  id        String         @id @default(uuid())
+  newMarks  Float
+  reason    String?
+  status    ApprovalStatus @default(PENDING)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  gradeId   String
+  grade     Grade   @relation(fields: [gradeId], references: [id])
+  teacherId String
+  teacher   Teacher @relation(fields: [teacherId], references: [id])
+  
+  @@index([gradeId])
+  @@index([teacherId])
+  @@index([status])
+}
+
+model Exam {
+  id          String    @id @default(uuid())
+  type        ExamType
+  date        DateTime
+  time        String    // e.g., "10:00-12:00"
+  location    String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id])
+  invigilatorId String
+  invigilator Teacher  @relation(fields: [invigilatorId], references: [id])
+  results     ExamResult[]
+
+  @@index([courseId])
+  @@index([invigilatorId])
+  @@index([date])
+}
+
+model ExamResult {
+  id        String   @id @default(uuid())
+  marks     Float    // 0-100
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  examId    String
+  exam      Exam     @relation(fields: [examId], references: [id])
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id])
+
+  @@unique([examId, studentId])
+  @@index([examId])
+  @@index([studentId])
+}
+
+model Report {
+  id        String     @id @default(uuid())
+  type      ReportType
+  filters   Json       // { batch, courseId, startDate, endDate, etc. }
+  data      Json       // The actual report data
+  language  Language   // AMHARIC, ENGLISH, AFAN_OROMO
+  createdAt DateTime   @default(now())
+
+  @@index([type])
+  @@index([language])
+  @@index([createdAt])
+}
+
+// Settings model for system configuration
+model Settings {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+  @@index([key])
+}

@@ -1,0 +1,505 @@
+{
+	"info": {
+		"_postman_id": "9f6d7b2e-5c4c-5d3d-9f8a-7a1b3e4d5c6f",
+		"name": "School Management System - Staff",
+		"description": "Collection for testing the staff management endpoints of the School Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Staff",
+			"item": [
+				{
+					"name": "Register Staff (Admin only)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Smith\",\n    \"staffId\": \"TCHR001\",\n    \"phone\": \"+251911223344\",\n    \"email\": \"john.smith@example.com\",\n    \"qualifications\": [\n        {\n            \"degree\": \"Bachelor of Education\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2015\n        },\n        {\n            \"degree\": \"Master of Arts in Teaching\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2018\n        }\n    ],\n    \"department\": \"Mathematics\",\n    \"role\": \"TEACHER\",\n    \"languageProficiency\": [\"ENGLISH\", \"AMHARIC\"],\n    \"employmentStatus\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							]
+						},
+						"description": "Register a new staff member (Admin role required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Staff - Non-Teaching",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sarah Johnson\",\n    \"staffId\": \"STAFF002\",\n    \"phone\": \"+251922334455\",\n    \"email\": \"sarah.johnson@example.com\",\n    \"qualifications\": [\n        {\n            \"degree\": \"Bachelor of Arts\",\n            \"institution\": \"Hawassa University\",\n            \"year\": 2017\n        }\n    ],\n    \"department\": \"Administration\",\n    \"role\": \"STAFF\",\n    \"languageProficiency\": [\"ENGLISH\", \"AFAN_OROMO\"],\n    \"employmentStatus\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							]
+						},
+						"description": "Register a new non-teaching staff member"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Staff - Duplicate Email",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Duplicate Staff\",\n    \"staffId\": \"TCHR003\",\n    \"phone\": \"+251933445566\",\n    \"email\": \"john.smith@example.com\",\n    \"department\": \"English\",\n    \"role\": \"TEACHER\",\n    \"languageProficiency\": [\"ENGLISH\"],\n    \"employmentStatus\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							]
+						},
+						"description": "Attempt to register a staff with an existing email"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Staff - Duplicate Staff ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Duplicate Staff ID\",\n    \"staffId\": \"TCHR001\",\n    \"phone\": \"+251933445566\",\n    \"email\": \"unique.email@example.com\",\n    \"department\": \"English\",\n    \"role\": \"TEACHER\",\n    \"languageProficiency\": [\"ENGLISH\"],\n    \"employmentStatus\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							]
+						},
+						"description": "Attempt to register a staff with an existing staff ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Staff - Missing Required Fields",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Invalid Staff\",\n    \"role\": \"TEACHER\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							]
+						},
+						"description": "Attempt to register a staff with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Staff by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/staff/{{staff_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff",
+								"{{staff_id}}"
+							]
+						},
+						"description": "Get staff details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-Existent Staff",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/staff/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to get a non-existent staff"
+					},
+					"response": []
+				},
+				{
+					"name": "List Staff (No Filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							]
+						},
+						"description": "List all staff without filters"
+					},
+					"response": []
+				},
+				{
+					"name": "List Staff (With Filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/staff?role=TEACHER&employmentStatus=ACTIVE&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff"
+							],
+							"query": [
+								{
+									"key": "role",
+									"value": "TEACHER"
+								},
+								{
+									"key": "employmentStatus",
+									"value": "ACTIVE"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "List staff with filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Staff",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phone\": \"+251988776655\",\n    \"email\": \"updated.email@example.com\",\n    \"department\": \"Physics\",\n    \"qualifications\": [\n        {\n            \"degree\": \"Bachelor of Science\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2015\n        },\n        {\n            \"degree\": \"Master of Science\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2018\n        },\n        {\n            \"degree\": \"PhD in Physics\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2022\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff/{{staff_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff",
+								"{{staff_id}}"
+							]
+						},
+						"description": "Update staff information"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Non-Existent Staff",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phone\": \"+251988776655\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/staff/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to update a non-existent staff"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Staff",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/staff/{{staff_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff",
+								"{{staff_id}}"
+							]
+						},
+						"description": "Soft delete a staff"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Non-Existent Staff",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/staff/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"staff",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to delete a non-existent staff"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for staff management"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Store staff ID from successful registration",
+					"if (pm.response.code === 201 && pm.response.json().status === 'success') {",
+					"    const data = pm.response.json().data;",
+					"    if (data && data.staffId) {",
+					"        pm.environment.set('staff_id', data.staffId);",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "staff_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+} 

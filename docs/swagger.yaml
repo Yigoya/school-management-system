@@ -1,0 +1,3571 @@
+openapi: 3.0.3
+info:
+  title: School Management API
+  description: API for School and College Management System for a prison institution
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local development server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [ADMIN, TEACHER, STUDENT]
+        language:
+          type: string
+          enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+    
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        message:
+          type: object
+          properties:
+            ENGLISH:
+              type: string
+            AMHARIC:
+              type: string
+            AFAN_OROMO:
+              type: string
+        type:
+          type: string
+          enum: [EXAM, GRADE, ATTENDANCE, SYSTEM]
+        isRead:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        userId:
+          type: string
+          format: uuid
+    
+    Student:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          enum: [MR, MS]
+        name:
+          type: string
+        fatherName:
+          type: string
+        grandfatherName:
+          type: string
+        gender:
+          type: string
+          enum: [MALE, FEMALE, OTHER]
+        motherName:
+          type: string
+        dob:
+          type: string
+          format: date
+        age:
+          type: integer
+        phone:
+          type: string
+        email:
+          type: string
+          format: email
+        religion:
+          type: string
+        nationality:
+          type: string
+        region:
+          type: string
+        zone:
+          type: string
+        district:
+          type: string
+        place:
+          type: string
+        registrationDate:
+          type: string
+          format: date
+        eduStartDate:
+          type: string
+          format: date
+        eduEndDate:
+          type: string
+          format: date
+        eduDuration:
+          type: string
+        institution:
+          type: string
+        academicYear:
+          type: string
+        eduType:
+          type: string
+          enum: [PRIMARY, SECONDARY, COLLEGE]
+        prevEdu:
+          type: string
+        prevInstitution:
+          type: string
+        department:
+          type: string
+        photoPath:
+          type: string
+        batchNumber:
+          type: string
+        inmateStatus:
+          type: boolean
+        sentenceDuration:
+          type: string
+        currentStatus:
+          type: string
+          enum: [ACTIVE, PAROLE, RELEASED]
+        residingZone:
+          type: string
+        imprisonmentStartDate:
+          type: string
+          format: date
+        imprisonmentEndDateParole:
+          type: string
+          format: date
+        imprisonmentEndDateNoParole:
+          type: string
+          format: date
+        language:
+          type: string
+          enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+        specialSupport:
+          type: string
+        emergencyContact:
+          type: object
+          properties:
+            name:
+              type: string
+            relationship:
+              type: string
+            phone:
+              type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [error]
+        message:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              message:
+                type: string
+              path:
+                type: array
+                items:
+                  type: string
+    Staff:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        staffId:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+          format: email
+        qualifications:
+          type: array
+          items:
+            type: object
+            properties:
+              degree:
+                type: string
+              institution:
+                type: string
+              year:
+                type: integer
+        department:
+          type: string
+        role:
+          type: string
+          enum: [TEACHER, STAFF]
+        languageProficiency:
+          type: array
+          items:
+            type: string
+            enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+        employmentStatus:
+          type: string
+          enum: [ACTIVE, INACTIVE]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    MultilingualName:
+      type: object
+      properties:
+        AMHARIC:
+          type: string
+        ENGLISH:
+          type: string
+        AFAN_OROMO:
+          type: string
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          $ref: '#/components/schemas/MultilingualName'
+        level:
+          type: string
+          enum: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'COLLEGE']
+        department:
+          type: string
+        description:
+          type: string
+        credits:
+          type: number
+          format: float
+        duration:
+          type: string
+        language:
+          type: string
+          enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+        teacherId:
+          type: string
+          format: uuid
+        programId:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Grade:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        studentId:
+          type: string
+          format: uuid
+        studentName:
+          type: string
+        courseId:
+          type: string
+          format: uuid
+        courseName:
+          type: object
+        marks:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+        grade:
+          type: string
+          example: "A"
+        teacherId:
+          type: string
+          format: uuid
+        teacherName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    PendingApproval:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        gradeId:
+          type: string
+          format: uuid
+        teacherId:
+          type: string
+          format: uuid
+        newMarks:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, APPROVED, REJECTED]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    AttendanceStatus:
+      type: string
+      enum: [PRESENT, ABSENT, LATE]
+      description: Status of student attendance
+    
+    Attendance:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        studentId:
+          type: string
+          format: uuid
+        studentName:
+          type: string
+        courseId:
+          type: string
+          format: uuid
+        courseName:
+          type: object
+        teacherId:
+          type: string
+          format: uuid
+        teacherName:
+          type: string
+        date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/AttendanceStatus'
+        remarks:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [STUDENT_PROGRESS, ATTENDANCE, GRADES, INMATE]
+        language:
+          type: string
+          enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+        parameters:
+          type: object
+        status:
+          type: string
+          enum: [PENDING, COMPLETED, FAILED]
+        url:
+          type: string
+        generatedBy:
+          type: string
+          format: uuid
+        generatedByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+    AdminPermissions:
+      type: object
+      properties:
+        modules:
+          type: array
+          items:
+            type: string
+        actions:
+          type: array
+          items:
+            type: string
+            
+    Admin:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        isSuperAdmin:
+          type: boolean
+        permissions:
+          $ref: '#/components/schemas/AdminPermissions'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        user:
+          type: object
+          properties:
+            email:
+              type: string
+              format: email
+            profile:
+              type: object
+              properties:
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+    
+    Settings:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        value:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      security: []
+      responses:
+        '200':
+          description: Server is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+                  environment:
+                    type: string
+  /auth/register:
+    post:
+      summary: Register a new user (Admin only)
+      tags:
+        - Authentication
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+                - confirmPassword
+                - role
+                - firstName
+                - lastName
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                  description: Must include number, letter, and special character
+                confirmPassword:
+                  type: string
+                role:
+                  type: string
+                  enum: [ADMIN, TEACHER, STUDENT]
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                preferredLanguage:
+                  type: string
+                  enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+                  default: ENGLISH
+                # Additional fields based on role
+                specialization:
+                  type: string
+                  description: Required if role is TEACHER
+                qualification:
+                  type: string
+                  description: Required if role is TEACHER
+                department:
+                  type: string
+                  description: Required if role is ADMIN
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: '#/components/schemas/User'
+                      token:
+                        type: string
+                      refreshToken:
+                        type: string
+                      expiresIn:
+                        type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/login:
+    post:
+      summary: Login a user
+      tags:
+        - Authentication
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: '#/components/schemas/User'
+                      token:
+                        type: string
+                      refreshToken:
+                        type: string
+                      expiresIn:
+                        type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      tags:
+        - Authentication
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refreshToken
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        '200':
+          description: Token refreshed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                      refreshToken:
+                        type: string
+                      expiresIn:
+                        type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Invalid or expired refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/logout:
+    post:
+      summary: Logout a user
+      tags:
+        - Authentication
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refreshToken
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/logout-all:
+    post:
+      summary: Logout from all devices
+      tags:
+        - Authentication
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logged out from all devices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/change-password:
+    post:
+      summary: Change user password
+      tags:
+        - Authentication
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - currentPassword
+                - newPassword
+                - confirmNewPassword
+              properties:
+                currentPassword:
+                  type: string
+                newPassword:
+                  type: string
+                  minLength: 8
+                  description: Must include number, letter, and special character
+                confirmNewPassword:
+                  type: string
+      responses:
+        '200':
+          description: Password changed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required or current password incorrect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /students:
+    post:
+      summary: Register a new student
+      tags:
+        - Students
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - name
+                - fatherName
+                - gender
+                - dob
+                - eduType
+                - inmateStatus
+                - currentStatus
+                - language
+              properties:
+                title:
+                  type: string
+                  enum: [MR, MS]
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                fatherName:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                grandfatherName:
+                  type: string
+                gender:
+                  type: string
+                  enum: [MALE, FEMALE, OTHER]
+                motherName:
+                  type: string
+                dob:
+                  type: string
+                  format: date
+                phone:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                religion:
+                  type: string
+                nationality:
+                  type: string
+                region:
+                  type: string
+                zone:
+                  type: string
+                district:
+                  type: string
+                place:
+                  type: string
+                registrationDate:
+                  type: string
+                  format: date
+                eduStartDate:
+                  type: string
+                  format: date
+                eduEndDate:
+                  type: string
+                  format: date
+                eduDuration:
+                  type: string
+                institution:
+                  type: string
+                academicYear:
+                  type: string
+                eduType:
+                  type: string
+                  enum: [PRIMARY, SECONDARY, COLLEGE]
+                prevEdu:
+                  type: string
+                prevInstitution:
+                  type: string
+                department:
+                  type: string
+                photo:
+                  type: string
+                  format: binary
+                batchNumber:
+                  type: string
+                inmateStatus:
+                  type: boolean
+                sentenceDuration:
+                  type: string
+                crimeType:
+                  type: string
+                currentStatus:
+                  type: string
+                  enum: [ACTIVE, PAROLE, RELEASED]
+                residingZone:
+                  type: string
+                imprisonmentStartDate:
+                  type: string
+                  format: date
+                imprisonmentEndDateParole:
+                  type: string
+                  format: date
+                imprisonmentEndDateNoParole:
+                  type: string
+                  format: date
+                language:
+                  type: string
+                  enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+                specialSupport:
+                  type: string
+                emergencyContact:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    relationship:
+                      type: string
+                    phone:
+                      type: string
+      responses:
+        '201':
+          description: Student registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      studentId:
+                        type: string
+                      name:
+                        type: string
+                      eduType:
+                        type: string
+                      language:
+                        type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict - Email already in use
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: List students with filtering
+      tags:
+        - Students
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: eduType
+          in: query
+          schema:
+            type: string
+            enum: [PRIMARY, SECONDARY, COLLEGE]
+        - name: academicYear
+          in: query
+          schema:
+            type: string
+        - name: batchNumber
+          in: query
+          schema:
+            type: string
+        - name: currentStatus
+          in: query
+          schema:
+            type: string
+            enum: [ACTIVE, PAROLE, RELEASED]
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: Students list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  data:
+                    type: object
+                    properties:
+                      students:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Student'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin/Teacher role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /students/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get student by ID
+      tags:
+        - Students
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Student data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  data:
+                    $ref: '#/components/schemas/Student'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Not allowed to access this student
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Student does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update student information
+      tags:
+        - Students
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  enum: [MR, MS]
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                fatherName:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                grandfatherName:
+                  type: string
+                gender:
+                  type: string
+                  enum: [MALE, FEMALE, OTHER]
+                motherName:
+                  type: string
+                dob:
+                  type: string
+                  format: date
+                phone:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                religion:
+                  type: string
+                nationality:
+                  type: string
+                region:
+                  type: string
+                zone:
+                  type: string
+                district:
+                  type: string
+                place:
+                  type: string
+                registrationDate:
+                  type: string
+                  format: date
+                eduStartDate:
+                  type: string
+                  format: date
+                eduEndDate:
+                  type: string
+                  format: date
+                eduDuration:
+                  type: string
+                institution:
+                  type: string
+                academicYear:
+                  type: string
+                eduType:
+                  type: string
+                  enum: [PRIMARY, SECONDARY, COLLEGE]
+                prevEdu:
+                  type: string
+                prevInstitution:
+                  type: string
+                department:
+                  type: string
+                photo:
+                  type: string
+                  format: binary
+                batchNumber:
+                  type: string
+                inmateStatus:
+                  type: boolean
+                sentenceDuration:
+                  type: string
+                crimeType:
+                  type: string
+                currentStatus:
+                  type: string
+                  enum: [ACTIVE, PAROLE, RELEASED]
+                residingZone:
+                  type: string
+                imprisonmentStartDate:
+                  type: string
+                  format: date
+                imprisonmentEndDateParole:
+                  type: string
+                  format: date
+                imprisonmentEndDateNoParole:
+                  type: string
+                  format: date
+                language:
+                  type: string
+                  enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+                specialSupport:
+                  type: string
+                emergencyContact:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    relationship:
+                      type: string
+                    phone:
+                      type: string
+      responses:
+        '200':
+          description: Student updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Student'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Student does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict - Email already in use
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Soft delete a student
+      tags:
+        - Students
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Student deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Student does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /students/{id}/photo:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: Upload student photo
+      tags:
+        - Students
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - photo
+              properties:
+                photo:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Photo uploaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      photoPath:
+                        type: string
+        '400':
+          description: Invalid input - No photo uploaded or invalid file type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Student does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /staff:
+    post:
+      summary: Register a new staff member
+      tags:
+        - Staff
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - staffId
+                - email
+                - role
+                - languageProficiency
+                - employmentStatus
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                staffId:
+                  type: string
+                  minLength: 3
+                  maxLength: 20
+                phone:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                qualifications:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      degree:
+                        type: string
+                      institution:
+                        type: string
+                      year:
+                        type: integer
+                department:
+                  type: string
+                role:
+                  type: string
+                  enum: [TEACHER, STAFF]
+                languageProficiency:
+                  type: array
+                  items:
+                    type: string
+                    enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+                employmentStatus:
+                  type: string
+                  enum: [ACTIVE, INACTIVE]
+      responses:
+        '201':
+          description: Staff registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      staffId:
+                        type: string
+                      name:
+                        type: string
+                      role:
+                        type: string
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict - Email or Staff ID already in use
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: List staff with filtering
+      tags:
+        - Staff
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+            enum: [TEACHER, STAFF]
+        - name: department
+          in: query
+          schema:
+            type: string
+        - name: employmentStatus
+          in: query
+          schema:
+            type: string
+            enum: [ACTIVE, INACTIVE]
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: Staff list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  data:
+                    type: object
+                    properties:
+                      staff:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Staff'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin/Teacher role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /staff/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get staff by ID
+      tags:
+        - Staff
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Staff data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  data:
+                    $ref: '#/components/schemas/Staff'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Not allowed to access this staff
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Staff does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update staff information
+      tags:
+        - Staff
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                staffId:
+                  type: string
+                  minLength: 3
+                  maxLength: 20
+                phone:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                qualifications:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      degree:
+                        type: string
+                      institution:
+                        type: string
+                      year:
+                        type: integer
+                department:
+                  type: string
+                role:
+                  type: string
+                  enum: [TEACHER, STAFF]
+                languageProficiency:
+                  type: array
+                  items:
+                    type: string
+                    enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+                employmentStatus:
+                  type: string
+                  enum: [ACTIVE, INACTIVE]
+      responses:
+        '200':
+          description: Staff updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Staff'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Staff does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict - Email or Staff ID already in use
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Soft delete a staff
+      tags:
+        - Staff
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Staff deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Staff does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Course endpoints
+  /courses:
+    post:
+      summary: Create a new course
+      tags:
+        - Courses
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+                - name
+                - level
+                - department
+                - credits
+                - duration
+                - language
+                - teacherId
+                - programId
+              properties:
+                code:
+                  type: string
+                  example: "MATH101"
+                name:
+                  $ref: '#/components/schemas/MultilingualName'
+                level:
+                  type: string
+                  enum: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'COLLEGE']
+                department:
+                  type: string
+                description:
+                  type: string
+                credits:
+                  type: number
+                  format: float
+                duration:
+                  type: string
+                language:
+                  type: string
+                  enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+                teacherId:
+                  type: string
+                  format: uuid
+                programId:
+                  type: string
+                  format: uuid
+      responses:
+        '201':
+          description: Course created successfully
+        '400':
+          description: Invalid input data
+        '401':
+          description: Unauthorized - not authenticated
+        '403':
+          description: Forbidden - not authorized to perform this action
+        '404':
+          description: Teacher or program not found
+        '409':
+          description: Course code already in use
+    
+    get:
+      summary: List courses with filtering and pagination
+      tags:
+        - Courses
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: level
+          in: query
+          description: Filter by course level
+          schema:
+            type: string
+            enum: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'COLLEGE']
+        - name: department
+          in: query
+          description: Filter by department
+          schema:
+            type: string
+        - name: language
+          in: query
+          description: Filter by language
+          schema:
+            type: string
+            enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+        - name: search
+          in: query
+          description: Search in course codes and names
+          schema:
+            type: string
+        - name: teacherId
+          in: query
+          description: Filter by teacher
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  message:
+                    type: string
+                    example: "Success"
+                  data:
+                    type: object
+                    properties:
+                      courses:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Course'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '401':
+          description: Unauthorized - not authenticated
+  
+  /courses/{id}:
+    get:
+      summary: Get course by ID
+      tags:
+        - Courses
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Course ID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Course details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  message:
+                    type: string
+                    example: "Success"
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '401':
+          description: Unauthorized - not authenticated
+        '404':
+          description: Course not found
+    
+    put:
+      summary: Update course information
+      tags:
+        - Courses
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Course ID
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                name:
+                  $ref: '#/components/schemas/MultilingualName'
+                level:
+                  type: string
+                  enum: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'COLLEGE']
+                department:
+                  type: string
+                description:
+                  type: string
+                credits:
+                  type: number
+                  format: float
+                duration:
+                  type: string
+                language:
+                  type: string
+                  enum: [AMHARIC, ENGLISH, AFAN_OROMO]
+                teacherId:
+                  type: string
+                  format: uuid
+                programId:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Course updated successfully
+        '400':
+          description: Invalid input data
+        '401':
+          description: Unauthorized - not authenticated
+        '403':
+          description: Forbidden - not authorized to perform this action
+        '404':
+          description: Course, teacher, or program not found
+        '409':
+          description: Course code already in use
+    
+    delete:
+      summary: Soft delete a course
+      tags:
+        - Courses
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Course ID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Course deleted successfully
+        '401':
+          description: Unauthorized - not authenticated
+        '403':
+          description: Forbidden - not authorized to perform this action
+        '404':
+          description: Course not found
+
+  # Grade endpoints
+  /grades:
+    post:
+      summary: Create a new grade (Teacher only)
+      tags:
+        - Grades
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - studentId
+                - courseId
+                - marks
+              properties:
+                studentId:
+                  type: string
+                  format: uuid
+                courseId:
+                  type: string
+                  format: uuid
+                marks:
+                  type: number
+                  format: float
+                  minimum: 0
+                  maximum: 100
+      responses:
+        '201':
+          description: Grade recorded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      gradeId:
+                        type: string
+                        format: uuid
+                      studentId:
+                        type: string
+                        format: uuid
+                      courseId:
+                        type: string
+                        format: uuid
+                      marks:
+                        type: number
+                      grade:
+                        type: string
+                  message:
+                    type: string
+                    example: "Grade recorded successfully"
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Student or course not found
+        '409':
+          description: Grade already exists for this student and course
+        '500':
+          description: Server error
+  
+  /grades/student/{studentId}:
+    get:
+      summary: Get grades for a specific student (Teacher or the Student)
+      tags:
+        - Grades
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: courseId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Grades retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      grades:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Grade'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '500':
+          description: Server error
+  
+  /grades/pending:
+    get:
+      summary: Get pending grade updates (Admin only)
+      tags:
+        - Grades
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Pending approvals retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      pendingApprovals:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/PendingApproval'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '500':
+          description: Server error
+  
+  /grades/{id}:
+    get:
+      summary: Get grade by ID
+      tags:
+        - Grades
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Grade retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    $ref: '#/components/schemas/Grade'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Grade not found
+        '500':
+          description: Server error
+    
+    put:
+      summary: Request grade update (Teacher only)
+      tags:
+        - Grades
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - marks
+              properties:
+                marks:
+                  type: number
+                  format: float
+                  minimum: 0
+                  maximum: 100
+                reason:
+                  type: string
+                  minLength: 5
+                  maxLength: 500
+      responses:
+        '200':
+          description: Grade update requested successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                        example: "Update pending approval"
+                      pendingId:
+                        type: string
+                        format: uuid
+                      gradeId:
+                        type: string
+                        format: uuid
+                      currentMarks:
+                        type: number
+                      requestedMarks:
+                        type: number
+                  message:
+                    type: string
+                    example: "Grade update requested and pending approval"
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Grade not found
+        '409':
+          description: There is already a pending approval for this grade
+        '500':
+          description: Server error
+  
+  /grades/approve/{pendingId}:
+    post:
+      summary: Approve or reject grade update (Admin only)
+      tags:
+        - Grades
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: pendingId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum: [APPROVED, REJECTED]
+      responses:
+        '200':
+          description: Grade update processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                      status:
+                        type: string
+                        enum: [APPROVED, REJECTED]
+                      grade:
+                        $ref: '#/components/schemas/Grade'
+                  message:
+                    type: string
+                    example: "Grade update approved and applied"
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Pending approval not found
+        '409':
+          description: This approval has already been processed
+        '500':
+          description: Server error
+
+  # Attendance endpoints
+  /attendance:
+    post:
+      summary: Create a new attendance record (Teacher only)
+      tags:
+        - Attendance
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - studentId
+                - courseId
+                - date
+                - status
+              properties:
+                studentId:
+                  type: string
+                  format: uuid
+                courseId:
+                  type: string
+                  format: uuid
+                date:
+                  type: string
+                  format: date
+                status:
+                  $ref: '#/components/schemas/AttendanceStatus'
+                remarks:
+                  type: string
+                  maxLength: 500
+      responses:
+        '201':
+          description: Attendance recorded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      attendanceId:
+                        type: string
+                        format: uuid
+                      studentId:
+                        type: string
+                        format: uuid
+                      courseId:
+                        type: string
+                        format: uuid
+                      date:
+                        type: string
+                        format: date
+                      status:
+                        $ref: '#/components/schemas/AttendanceStatus'
+                  message:
+                    type: string
+                    example: "Attendance recorded successfully"
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - Teacher role required
+        '404':
+          description: Student or course not found
+        '409':
+          description: Attendance already exists for this student, course and date
+        '500':
+          description: Server error
+  
+  /attendance/bulk:
+    post:
+      summary: Create bulk attendance records (Teacher only)
+      tags:
+        - Attendance
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - courseId
+                - date
+                - entries
+              properties:
+                courseId:
+                  type: string
+                  format: uuid
+                date:
+                  type: string
+                  format: date
+                entries:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required:
+                      - studentId
+                      - status
+                    properties:
+                      studentId:
+                        type: string
+                        format: uuid
+                      status:
+                        $ref: '#/components/schemas/AttendanceStatus'
+                      remarks:
+                        type: string
+                        maxLength: 500
+      responses:
+        '201':
+          description: Bulk attendance records created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                        example: "Attendance recorded"
+                      count:
+                        type: integer
+                        description: Number of records created
+                  message:
+                    type: string
+                    example: "Attendance records created successfully"
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - Teacher role required
+        '404':
+          description: Course or one or more students not found
+        '409':
+          description: Attendance already exists for one or more students
+        '500':
+          description: Server error
+  
+  /attendance/student/{studentId}:
+    get:
+      summary: Get attendance records for a specific student (Teacher or the Student)
+      tags:
+        - Attendance
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: courseId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: startDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Attendance records retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      attendances:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Attendance'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - Students can only view their own attendance
+        '500':
+          description: Server error
+  
+  /attendance/course/{courseId}:
+    get:
+      summary: Get attendance records for a specific course (Teacher only)
+      tags:
+        - Attendance
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: startDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Course attendance records retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "success"
+                  data:
+                    type: object
+                    properties:
+                      attendances:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Attendance'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - Teacher or admin role required
+        '404':
+          description: Course not found
+        '500':
+          description: Server error
+
+  # Report endpoints
+  /reports:
+    post:
+      summary: Create a new report
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+                - parameters
+              properties:
+                type:
+                  type: string
+                  enum: [STUDENT_PROGRESS, ATTENDANCE, GRADES, INMATE]
+                language:
+                  type: string
+                  enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+                  default: ENGLISH
+                parameters:
+                  type: object
+      responses:
+        '201':
+          description: Report generation initiated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+                
+    get:
+      summary: Get all reports with filtering
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: type
+          in: query
+          description: Report type filter
+          schema:
+            type: string
+            enum: [STUDENT_PROGRESS, ATTENDANCE, GRADES, INMATE]
+        - name: status
+          in: query
+          description: Report status filter
+          schema:
+            type: string
+            enum: [PENDING, COMPLETED, FAILED]
+        - name: language
+          in: query
+          description: Report language filter
+          schema:
+            type: string
+            enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+        - name: startDate
+          in: query
+          description: Start date for filtering (ISO format)
+          schema:
+            type: string
+            format: date-time
+        - name: endDate
+          in: query
+          description: End date for filtering (ISO format)
+          schema:
+            type: string
+            format: date-time
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of reports per page
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Reports retrieved successfully
+          
+  /reports/{id}:
+    get:
+      summary: Get a report by ID
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Report ID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Report retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+                
+    delete:
+      summary: Delete a report
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Report ID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Report deleted successfully
+          
+  /reports/{id}/download:
+    get:
+      summary: Get report download URL
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Report ID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Report download URL retrieved successfully
+          
+  /reports/student-progress:
+    post:
+      summary: Generate student progress report
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - studentId
+              properties:
+                studentId:
+                  type: string
+                  format: uuid
+                language:
+                  type: string
+                  enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+                  default: ENGLISH
+                startDate:
+                  type: string
+                  format: date-time
+                endDate:
+                  type: string
+                  format: date-time
+      responses:
+        '201':
+          description: Student progress report generation initiated
+          
+  /reports/attendance:
+    post:
+      summary: Generate attendance report
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - startDate
+                - endDate
+              properties:
+                startDate:
+                  type: string
+                  format: date-time
+                endDate:
+                  type: string
+                  format: date-time
+                courseId:
+                  type: string
+                  format: uuid
+                studentId:
+                  type: string
+                  format: uuid
+                language:
+                  type: string
+                  enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+                  default: ENGLISH
+      responses:
+        '201':
+          description: Attendance report generation initiated
+          
+  /reports/grades:
+    post:
+      summary: Generate grades report
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                courseId:
+                  type: string
+                  format: uuid
+                studentId:
+                  type: string
+                  format: uuid
+                language:
+                  type: string
+                  enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+                  default: ENGLISH
+      responses:
+        '201':
+          description: Grades report generation initiated
+          
+  /reports/inmate:
+    post:
+      summary: Generate inmate report
+      tags:
+        - Reports
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - inmateId
+              properties:
+                inmateId:
+                  type: string
+                  format: uuid
+                language:
+                  type: string
+                  enum: [ENGLISH, AMHARIC, AFAN_OROMO]
+                  default: ENGLISH
+      responses:
+        '201':
+          description: Inmate report generation initiated
+          
+  # Statistics endpoints
+  /statistics/dashboard:
+    get:
+      summary: Get dashboard overview statistics
+      tags:
+        - Statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard statistics retrieved successfully
+          
+  /statistics/enrollment:
+    get:
+      summary: Get enrollment statistics
+      tags:
+        - Statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Enrollment statistics retrieved successfully
+          
+  /statistics/performance:
+    get:
+      summary: Get performance statistics
+      tags:
+        - Statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Performance statistics retrieved successfully
+          
+  /statistics/inmates:
+    get:
+      summary: Get inmate education statistics
+      tags:
+        - Statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Inmate education statistics retrieved successfully
+          
+  /statistics/teachers:
+    get:
+      summary: Get teacher statistics
+      tags:
+        - Statistics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Teacher statistics retrieved successfully
+          
+  # Dashboard endpoints
+  /dashboard:
+    get:
+      summary: Get dashboard data based on user role
+      tags:
+        - Dashboard
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  data:
+                    type: object
+                    properties:
+                      # Admin dashboard data
+                      totalStudents:
+                        type: integer
+                        description: Total number of students (Admin only)
+                      totalCourses:
+                        type: integer
+                        description: Total number of courses (Admin only)
+                      totalStaff:
+                        type: integer
+                        description: Total number of staff (Admin only)
+                      recentRegistrations:
+                        type: array
+                        description: Recent student registrations (Admin only)
+                        items:
+                          type: object
+                      lowAttendance:
+                        type: array
+                        description: Courses with low attendance (Admin only)
+                        items:
+                          type: object
+                      
+                      # Teacher dashboard data
+                      teacherName:
+                        type: string
+                        description: Teacher's name (Teacher only)
+                      assignedCourses:
+                        type: array
+                        description: Courses assigned to teacher (Teacher only)
+                        items:
+                          type: object
+                      recentGrades:
+                        type: array
+                        description: Recent grades given by teacher (Teacher only)
+                        items:
+                          type: object
+                      lowAttendanceStudents:
+                        type: array
+                        description: Students with low attendance (Teacher only)
+                        items:
+                          type: object
+                      
+                      # Student dashboard data
+                      studentName:
+                        type: string
+                        description: Student's name (Student only)
+                      enrolledCourses:
+                        type: array
+                        description: Courses student is enrolled in (Student only)
+                        items:
+                          type: object
+                      recentGrades:
+                        type: array
+                        description: Recent grades received by student (Student only)
+                        items:
+                          type: object
+                      upcomingExams:
+                        type: array
+                        description: Upcoming exams for student (Student only)
+                        items:
+                          type: object
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Role not allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - User role data not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /dashboard/notifications:
+    get:
+      summary: Get user notifications
+      tags:
+        - Dashboard
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: read
+          in: query
+          description: Filter by read status
+          schema:
+            type: boolean
+        - name: page
+          in: query
+          description: Page number
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Items per page
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+      responses:
+        '200':
+          description: User notifications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  data:
+                    type: object
+                    properties:
+                      notifications:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Notification'
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      limit:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /dashboard/notifications/{id}/read:
+    post:
+      summary: Mark notification as read
+      tags:
+        - Dashboard
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Notification ID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Notification marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Notification'
+        '401':
+          description: Unauthorized - Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Not allowed to modify this notification
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found - Notification does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Admin endpoints section
+  /admin/settings/initialize:
+    post:
+      summary: Initialize default system settings
+      tags:
+        - System Settings
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Default settings initialized successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+        '401':
+          description: Unauthorized - Authentication required
+        '403':
+          description: Forbidden - Super Admin access required
+
+  /documents:
+    post:
+      summary: Upload a new document
+      description: Upload a document for a student (Admin only)
+      tags:
+        - Documents
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                studentId:
+                  type: string
+                  format: uuid
+                  description: The ID of the student
+                type:
+                  type: string
+                  enum: [CERTIFICATE, TRANSCRIPT, PAROLE]
+                  description: The type of document
+                title:
+                  type: string
+                  description: The title of the document
+                description:
+                  type: string
+                  description: A description of the document
+                file:
+                  type: string
+                  format: binary
+                  description: The document file (PDF only, max 5MB)
+              required:
+                - studentId
+                - type
+                - file
+      responses:
+        '201':
+          description: Document uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Success
+                  data:
+                    type: object
+                    properties:
+                      documentId:
+                        type: string
+                        format: uuid
+                      studentId:
+                        type: string
+                        format: uuid
+                      type:
+                        type: string
+                        enum: [CERTIFICATE, TRANSCRIPT, PAROLE]
+                      title:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+        '400':
+          description: Invalid input data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Student not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /documents/{id}:
+    get:
+      summary: Download a document
+      description: Download a document by ID (Admin only)
+      tags:
+        - Documents
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Document ID
+      responses:
+        '200':
+          description: Document file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Document not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    
+    delete:
+      summary: Delete a document
+      description: Delete a document by ID (Admin only)
+      tags:
+        - Documents
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Document ID
+      responses:
+        '200':
+          description: Document deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Success
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        example: true
+                      message:
+                        type: string
+                        example: Document successfully deleted
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Document not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /documents/student/{studentId}:
+    get:
+      summary: List student documents
+      description: Get a list of documents for a student (Admin only)
+      tags:
+        - Documents
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: studentId
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Student ID
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [CERTIFICATE, TRANSCRIPT, PAROLE]
+          description: Document type filter
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+          description: Number of items per page
+      responses:
+        '200':
+          description: List of documents
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Success
+                  data:
+                    type: object
+                    properties:
+                      documents:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            studentId:
+                              type: string
+                              format: uuid
+                            type:
+                              type: string
+                              enum: [CERTIFICATE, TRANSCRIPT, PAROLE]
+                            title:
+                              type: string
+                            description:
+                              type: string
+                            filePath:
+                              type: string
+                            uploadedBy:
+                              type: string
+                            createdAt:
+                              type: string
+                              format: date-time
+                            updatedAt:
+                              type: string
+                              format: date-time
+                      total:
+                        type: integer
+                        description: Total number of documents
+                      page:
+                        type: integer
+                        description: Current page number
+                      limit:
+                        type: integer
+                        description: Number of items per page
+                      totalPages:
+                        type: integer
+                        description: Total number of pages
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Student not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'

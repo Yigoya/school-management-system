@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 30
+    },
+    "auditLog": "/home/yigo/dev/projects/school-management-system/logs/.9de6376286907edc36bc2ece4f85750ed0be52e1-audit.json",
+    "files": [
+        {
+            "date": 1746618609663,
+            "name": "/home/yigo/dev/projects/school-management-system/logs/error-2025-05-07.log",
+            "hash": "65bc30d8bfafbf1067a8d085e50c64b6b6074c95ffc009c75ea081ef40f88f88"
+        },
+        {
+            "date": 1746687737973,
+            "name": "/home/yigo/dev/projects/school-management-system/logs/error-2025-05-08.log",
+            "hash": "85dceb6ff9b8c7f39f31f6f22c01f9294aa6f345ee56a427a4201d6c708e63c4"
+        }
+    ],
+    "hashType": "sha256"
+}

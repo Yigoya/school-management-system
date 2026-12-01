@@ -1,0 +1,514 @@
+{
+	"info": {
+		"_postman_id": "8f6d7b2e-5c4c-5d3d-9f8a-7a1b3e4d5c6f",
+		"name": "School Management System - Teacher",
+		"description": "Collection for testing the teacher management endpoints of the School Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Teacher",
+			"item": [
+				{
+					"name": "Register Teacher",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Michael Johnson\",\n    \"staffId\": \"TCHR002\",\n    \"phone\": \"+251911234567\",\n    \"email\": \"michael.johnson@example.com\",\n    \"qualifications\": [\n        {\n            \"degree\": \"Bachelor of Science in Mathematics\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2012\n        },\n        {\n            \"degree\": \"Master of Education\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2015\n        }\n    ],\n    \"department\": \"Mathematics\",\n    \"role\": \"TEACHER\",\n    \"languageProficiency\": [\"ENGLISH\", \"AMHARIC\"],\n    \"employmentStatus\": \"ACTIVE\",\n    \"subjectAreas\": [\"MATHEMATICS\", \"COMPUTER_SCIENCE\"],\n    \"teachingLevels\": [\"SECONDARY\", \"COLLEGE\"],\n    \"yearsOfExperience\": 8,\n    \"certifications\": [\"Advanced Mathematics Teaching\", \"Programming Fundamentals\"],\n    \"availability\": {\n        \"daysOfWeek\": [\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\", \"THURSDAY\", \"FRIDAY\"],\n        \"hourRanges\": [\"08:00-12:00\", \"14:00-16:00\"]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/teachers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers"
+							]
+						},
+						"description": "Register a new teacher (Admin role required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Language Arts Teacher",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sarah Williams\",\n    \"staffId\": \"TCHR003\",\n    \"phone\": \"+251922345678\",\n    \"email\": \"sarah.williams@example.com\",\n    \"qualifications\": [\n        {\n            \"degree\": \"Bachelor of Arts in Literature\",\n            \"institution\": \"Hawassa University\",\n            \"year\": 2010\n        },\n        {\n            \"degree\": \"Master of Arts in Education\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2013\n        }\n    ],\n    \"department\": \"Language Arts\",\n    \"role\": \"TEACHER\",\n    \"languageProficiency\": [\"ENGLISH\", \"AMHARIC\", \"AFAN_OROMO\"],\n    \"employmentStatus\": \"ACTIVE\",\n    \"subjectAreas\": [\"LANGUAGE_ARTS\"],\n    \"teachingLevels\": [\"PRIMARY\", \"SECONDARY\"],\n    \"yearsOfExperience\": 10,\n    \"certifications\": [\"Advanced Language Teaching\", \"Literacy Development\"],\n    \"availability\": {\n        \"daysOfWeek\": [\"MONDAY\", \"WEDNESDAY\", \"FRIDAY\"],\n        \"hourRanges\": [\"09:00-13:00\", \"14:00-16:00\"]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/teachers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers"
+							]
+						},
+						"description": "Register a new language arts teacher"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Teacher - Missing Required Fields",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Invalid Teacher\",\n    \"role\": \"TEACHER\",\n    \"subjectAreas\": [\"MATHEMATICS\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/teachers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers"
+							]
+						},
+						"description": "Attempt to register a teacher with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Teacher by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers/{{teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"{{teacher_id}}"
+							]
+						},
+						"description": "Get teacher details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-Existent Teacher",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers/non-existent-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"non-existent-id"
+							]
+						},
+						"description": "Attempt to get a non-existent teacher"
+					},
+					"response": []
+				},
+				{
+					"name": "List Teachers (No Filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers"
+							]
+						},
+						"description": "List all teachers without filters"
+					},
+					"response": []
+				},
+				{
+					"name": "List Teachers (With Filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers?subjectArea=MATHEMATICS&teachingLevel=SECONDARY&minExperience=5&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers"
+							],
+							"query": [
+								{
+									"key": "subjectArea",
+									"value": "MATHEMATICS"
+								},
+								{
+									"key": "teachingLevel",
+									"value": "SECONDARY"
+								},
+								{
+									"key": "minExperience",
+									"value": "5"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "List teachers with filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Teachers by Subject Area",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers/subject/MATHEMATICS",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"subject",
+								"MATHEMATICS"
+							]
+						},
+						"description": "Get teachers by subject area"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Teachers by Teaching Level",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers/level/COLLEGE",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"level",
+								"COLLEGE"
+							]
+						},
+						"description": "Get teachers by teaching level"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Teacher",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phone\": \"+251988776655\",\n    \"email\": \"michael.johnson.updated@example.com\",\n    \"department\": \"Mathematics and Computer Science\",\n    \"qualifications\": [\n        {\n            \"degree\": \"Bachelor of Science in Mathematics\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2012\n        },\n        {\n            \"degree\": \"Master of Education\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2015\n        },\n        {\n            \"degree\": \"PhD in Mathematics Education\",\n            \"institution\": \"Addis Ababa University\",\n            \"year\": 2020\n        }\n    ],\n    \"yearsOfExperience\": 10,\n    \"subjectAreas\": [\"MATHEMATICS\", \"COMPUTER_SCIENCE\", \"SCIENCE\"],\n    \"teachingLevels\": [\"SECONDARY\", \"COLLEGE\"],\n    \"certifications\": [\"Advanced Mathematics Teaching\", \"Programming Fundamentals\", \"Educational Leadership\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/teachers/{{teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"{{teacher_id}}"
+							]
+						},
+						"description": "Update teacher information (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Teacher Limited Fields (Self)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teacher_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phone\": \"+251999887766\",\n    \"availability\": {\n        \"daysOfWeek\": [\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\", \"THURSDAY\"],\n        \"hourRanges\": [\"09:00-13:00\", \"14:00-17:00\"]\n    },\n    \"certifications\": [\"Advanced Mathematics Teaching\", \"Programming Fundamentals\", \"Online Education\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/teachers/{{my_teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"{{my_teacher_id}}"
+							]
+						},
+						"description": "Update limited teacher information (Self only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Teacher - Forbidden Fields (Self)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teacher_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phone\": \"+251999887766\",\n    \"email\": \"updated.email@example.com\",\n    \"department\": \"New Department\",\n    \"subjectAreas\": [\"SCIENCE\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/teachers/{{my_teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"{{my_teacher_id}}"
+							]
+						},
+						"description": "Attempt to update forbidden fields for self"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Teacher",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/teachers/{{teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers",
+								"{{teacher_id}}"
+							]
+						},
+						"description": "Soft delete a teacher (Admin only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for teacher management"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Store teacher ID from successful registration",
+					"if (pm.response.code === 201 && pm.response.json().status === 'success') {",
+					"    const data = pm.response.json().data;",
+					"    if (data && data.teacherId) {",
+					"        pm.environment.set('teacher_id', data.teacherId);",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "teacher_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "my_teacher_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "teacher_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+} 

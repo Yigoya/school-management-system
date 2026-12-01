@@ -1,0 +1,384 @@
+{
+	"info": {
+		"_postman_id": "a9d2cd4a-d6e1-4f85-b9b4-8c3d2ef5c6a7",
+		"name": "School Management - Document Endpoints",
+		"description": "API endpoints for document management in the School Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Upload Document",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "studentId",
+							"value": "{{studentId}}",
+							"type": "text",
+							"description": "ID of the student"
+						},
+						{
+							"key": "type",
+							"value": "CERTIFICATE",
+							"type": "text",
+							"description": "Document type (CERTIFICATE, TRANSCRIPT, PAROLE)"
+						},
+						{
+							"key": "title",
+							"value": "Completion Certificate",
+							"type": "text",
+							"description": "Document title"
+						},
+						{
+							"key": "description",
+							"value": "Certificate of completion for Basic Education Program",
+							"type": "text",
+							"description": "Optional document description"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/path/to/certificate.pdf",
+							"description": "PDF file (<5MB)"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents"
+					]
+				},
+				"description": "Upload a new document for a student (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Download Document",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/documents/{{documentId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents",
+						"{{documentId}}"
+					]
+				},
+				"description": "Download a document by ID (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "List Student Documents",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/documents/student/{{studentId}}?type=CERTIFICATE&page=1&limit=10",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents",
+						"student",
+						"{{studentId}}"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "CERTIFICATE",
+							"description": "Filter by document type"
+						},
+						{
+							"key": "page",
+							"value": "1",
+							"description": "Page number"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Items per page"
+						}
+					]
+				},
+				"description": "List all documents for a student (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Document",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/documents/{{documentId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents",
+						"{{documentId}}"
+					]
+				},
+				"description": "Delete a document by ID (Admin only)"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Invalid Document (Too Large)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "studentId",
+							"value": "{{studentId}}",
+							"type": "text"
+						},
+						{
+							"key": "type",
+							"value": "CERTIFICATE",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Large File Test",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/path/to/large_file.pdf",
+							"description": "File larger than 5MB"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents"
+					]
+				},
+				"description": "Test uploading a file that's too large (>5MB)"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Invalid Document (Wrong Format)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "studentId",
+							"value": "{{studentId}}",
+							"type": "text"
+						},
+						{
+							"key": "type",
+							"value": "CERTIFICATE",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Wrong Format Test",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/path/to/document.jpg",
+							"description": "Non-PDF file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents"
+					]
+				},
+				"description": "Test uploading a file in a format other than PDF"
+			},
+			"response": []
+		},
+		{
+			"name": "Unauthorized Access (Teacher)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{teacherToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/documents/student/{{studentId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents",
+						"student",
+						"{{studentId}}"
+					]
+				},
+				"description": "Test accessing documents with a non-admin user (should be forbidden)"
+			},
+			"response": []
+		},
+		{
+			"name": "Invalid Student ID",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{adminToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "studentId",
+							"value": "00000000-0000-0000-0000-000000000000",
+							"type": "text"
+						},
+						{
+							"key": "type",
+							"value": "CERTIFICATE",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Invalid Student Test",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/path/to/document.pdf"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"documents"
+					]
+				},
+				"description": "Test uploading a document for a non-existent student"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "adminToken",
+			"value": "YOUR_ADMIN_JWT_TOKEN",
+			"type": "string"
+		},
+		{
+			"key": "teacherToken",
+			"value": "YOUR_TEACHER_JWT_TOKEN",
+			"type": "string"
+		},
+		{
+			"key": "studentId",
+			"value": "VALID_STUDENT_UUID",
+			"type": "string"
+		},
+		{
+			"key": "documentId",
+			"value": "VALID_DOCUMENT_UUID",
+			"type": "string"
+		}
+	]
+} 
